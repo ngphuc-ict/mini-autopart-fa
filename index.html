@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPart FA | Trang chủ — Linh kiện Tự động hóa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="AutoPart FA Trang chủ">
+        <span class="brand-mark">A</span>
+        <div class="brand-text">
+          <span class="brand-name">AutoPart<span> FA</span></span>
+          <span class="brand-sub">Linh kiện &amp; Báo giá trực tuyến</span>
+        </div>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-link active">Trang chủ</a>
+        <a href="pages/about.html" class="nav-link">Giới thiệu</a>
+        <a href="pages/products.html" class="nav-link">Sản phẩm</a>
+        <a href="pages/news.html" class="nav-link">Tin tức</a>
+        <a href="pages/contact.html" class="nav-link">Liên hệ &amp; Hỗ trợ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="openCartBtn" class="cart-btn" type="button" aria-label="Mở giỏ báo giá">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-btn-label">Giỏ báo giá</span>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Nền tảng mô phỏng E-Commerce linh kiện công nghiệp</p>
+          <h1 class="hero-title">Tra cứu &amp; Cấu hình linh kiện tự động hóa (FA) tức thì</h1>
+          <p class="hero-desc">
+            Chọn nhóm linh kiện, tùy chỉnh vật liệu và kích thước để nhận ngay mã SKU, đơn giá, chiết khấu số lượng và thời gian giao hàng dự kiến.
+          </p>
+          <div class="hero-cta-group">
+            <a href="pages/products.html" class="btn btn-amber">Xem danh mục linh kiện</a>
+            <a href="pages/about.html" class="btn btn-outline-light">Tìm hiểu dự án</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-value">24</span>
+              <span class="stat-label">Linh kiện mẫu</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">4</span>
+              <span class="stat-label">Nhóm sản phẩm</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">Realtime</span>
+              <span class="stat-label">Tính giá &amp; SKU</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-hidden="true">
+          <div class="hero-card-top">
+            <span class="mono-tag">SKU: SFT-SUS-D10-L200</span>
+            <span class="status-pill">Giao 2–3 ngày</span>
+          </div>
+          <div class="hero-blueprint">
+            <svg viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 30H360M0 60H360M0 90H360" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="4 4" />
+              <path d="M60 0V120M120 0V120M180 0V120M240 0V120M300 0V120" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="4 4" />
+              <rect x="46" y="42" width="268" height="36" rx="4" fill="#254A73" stroke="#F5B700" stroke-width="2" />
+              <line x1="60" y1="42" x2="60" y2="78" stroke="#F5B700" stroke-width="1.5" stroke-dasharray="3 3" />
+              <line x1="300" y1="42" x2="300" y2="78" stroke="#F5B700" stroke-width="1.5" stroke-dasharray="3 3" />
+              <line x1="46" y1="98" x2="314" y2="98" stroke="#93C5FD" stroke-width="1.5" />
+              <path d="M46 98L54 94V102L46 98Z" fill="#93C5FD" />
+              <path d="M314 98L306 94V102L314 98Z" fill="#93C5FD" />
+              <text x="180" y="114" text-anchor="middle" fill="#E2E8F0" font-size="11" font-family="JetBrains Mono, monospace">L = 200 mm</text>
+              <line x1="30" y1="42" x2="30" y2="78" stroke="#F5B700" stroke-width="1.5" />
+              <text x="18" y="64" text-anchor="middle" fill="#F5B700" font-size="11" font-family="JetBrains Mono, monospace" transform="rotate(-90 18 64)">Ø10</text>
+            </svg>
+          </div>
+          <div class="hero-card-bottom">
+            <div>
+              <span class="mini-label">Vật liệu</span>
+              <strong>SUS304 (Inox)</strong>
+            </div>
+            <div>
+              <span class="mini-label">Dung sai</span>
+              <strong>g6 (±0.009)</strong>
+            </div>
+            <div class="text-right">
+              <span class="mini-label">Đơn giá</span>
+              <strong class="accent-price">185.000₫</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh mục chính -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Danh mục linh kiện nổi bật</h2>
+            <p>Chọn nhóm sản phẩm để đi thẳng tới bộ lọc và công cụ tính báo giá chi tiết.</p>
+          </div>
+          <a href="pages/products.html" class="btn btn-outline">Xem tất cả →</a>
+        </div>
+
+        <div class="grid-4">
+          <a href="pages/products.html?category=shaft" class="info-card">
+            <div class="card-icon-badge">SFT</div>
+            <h3>Trục dẫn hướng</h3>
+            <p>Trục mài chính xác g6, trục rỗng, trục bậc gia công đầu ren theo kích thước.</p>
+            <span class="card-link-text">Khám phá nhóm Trục →</span>
+          </a>
+          <a href="pages/products.html?category=bearing" class="info-card">
+            <div class="card-icon-badge">BRG</div>
+            <h3>Vòng bi &amp; Gối đỡ</h3>
+            <p>Vòng bi kín bụi 2RS, vòng bi mặt bích và gối đỡ tự lựa chuẩn công nghiệp.</p>
+            <span class="card-link-text">Khám phá Vòng bi →</span>
+          </a>
+          <a href="pages/products.html?category=fastener" class="info-card">
+            <div class="card-icon-badge">BLT</div>
+            <h3>Bulông &amp; Ốc vít</h3>
+            <p>Bulông lục giác chìm DIN 912, vít đầu bằng và chốt định vị song song.</p>
+            <span class="card-link-text">Khám phá Bulông →</span>
+          </a>
+          <a href="pages/products.html?category=linear" class="info-card">
+            <div class="card-icon-badge">LNR</div>
+            <h3>Ray trượt tuyến tính</h3>
+            <p>Thanh ray chịu tải, con trượt bi vuông và nhôm định hình rãnh chữ T.</p>
+            <span class="card-link-text">Khám phá Ray trượt →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Điểm nhấn nhanh -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Khám phá các mục trên hệ thống</h2>
+            <p>Website được tách thành nhiều trang và thư mục rõ ràng, dễ bảo trì và mở rộng.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a href="pages/about.html" class="info-card">
+            <h3>Giới thiệu &amp; Kiến trúc dự án</h3>
+            <p>Tìm hiểu mục tiêu xây dựng AutoPart FA, quy trình tính giá động và cấu trúc thư mục.</p>
+            <span class="card-link-text">Xem trang Giới thiệu →</span>
+          </a>
+          <a href="pages/news.html" class="info-card">
+            <h3>Tin tức &amp; Kiến thức kỹ thuật</h3>
+            <p>Bài viết về chuyển đổi số (DX) ngành sản xuất, vật liệu SUS304/S45C và dung sai cơ khí.</p>
+            <span class="card-link-text">Xem trang Tin tức →</span>
+          </a>
+          <a href="pages/contact.html" class="info-card">
+            <h3>Liên hệ &amp; Hỗ trợ</h3>
+            <p>Gửi câu hỏi, xem câu hỏi thường gặp (FAQ) và định vị trực tiếp trên Google Maps.</p>
+            <span class="card-link-text">Tới trang Liên hệ →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Cart Drawer -->
+  <div id="cartDrawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer hidden" aria-label="Giỏ báo giá">
+    <div class="drawer-header">
+      <div>
+        <h2>Giỏ báo giá</h2>
+        <p id="cartSubLabel" class="drawer-sub">0 cấu hình đã chọn</p>
+      </div>
+      <button id="closeCartBtn" class="icon-btn" type="button" aria-label="Đóng giỏ báo giá">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Tổng số lượng</span>
+        <strong id="cartTotalQty" class="mono">0 cái</strong>
+      </div>
+      <div class="summary-row total-row">
+        <span>Tổng tạm tính</span>
+        <strong id="cartTotalPrice" class="mono">0₫</strong>
+      </div>
+      <div class="drawer-actions">
+        <button id="exportQuoteBtn" class="btn btn-primary btn-block" type="button">Sao chép bảng báo giá</button>
+        <button id="clearCartBtn" class="btn btn-ghost btn-block" type="button">Xóa toàn bộ</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">AutoPart FA — Linh kiện Tự động hóa</h3>
+          <p class="footer-owner">Nguyễn Hồng Phúc</p>
+          <p class="footer-info">Số điện thoại: <a href="tel:0988523339">0988523339</a></p>
+          <p class="footer-info">Email: <a href="mailto:ngphuc1010.ict@gmail.com">ngphuc1010.ict@gmail.com</a></p>
+          <p class="footer-info">Địa chỉ: TP Hà Nội, Việt Nam</p>
+          <p class="footer-info">Dự án web tĩnh mô phỏng catalog &amp; tính báo giá linh kiện FA.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Điều hướng nhanh</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="pages/about.html">Giới thiệu</a></li>
+            <li><a href="pages/products.html">Sản phẩm (Linh kiện)</a></li>
+            <li><a href="pages/news.html">Tin tức</a></li>
+            <li><a href="pages/contact.html">Liên hệ &amp; Hỗ trợ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Bản đồ — TP Hà Nội, Việt Nam</h3>
+          <div class="footer-map-wrap">
+            <iframe
+              class="map-frame"
+              title="Bản đồ TP Hà Nội, Việt Nam"
+              src="https://maps.google.com/maps?q=Hanoi,Vietnam&t=&z=12&ie=UTF8&iwloc=&output=embed"
+              height="165"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Nguyễn Hồng Phúc — AutoPart FA</span>
+        <span>HTML / CSS / JavaScript / React</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>

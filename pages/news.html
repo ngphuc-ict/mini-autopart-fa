@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tin tức | AutoPart FA — Linh kiện Tự động hóa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">A</span>
+        <div class="brand-text">
+          <span class="brand-name">AutoPart<span> FA</span></span>
+          <span class="brand-sub">Linh kiện &amp; Báo giá trực tuyến</span>
+        </div>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <a href="../index.html" class="nav-link">Trang chủ</a>
+        <a href="about.html" class="nav-link">Giới thiệu</a>
+        <a href="products.html" class="nav-link">Sản phẩm</a>
+        <a href="news.html" class="nav-link active">Tin tức</a>
+        <a href="contact.html" class="nav-link">Liên hệ &amp; Hỗ trợ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="openCartBtn" class="cart-btn" type="button" aria-label="Mở giỏ báo giá">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-btn-label">Giỏ báo giá</span>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Tin tức &amp; Kiến thức kỹ thuật</h1>
+        <p>Cập nhật xu hướng chuyển đổi số (DX) trong ngành sản xuất, thông báo hệ thống và cẩm nang lựa chọn vật liệu linh kiện FA.</p>
+      </div>
+    </section>
+
+    <div class="container main-content">
+      <div class="toolbar">
+        <div class="category-tabs" id="newsTabs" style="margin-bottom: 0;">
+          <button class="tab-btn active" type="button" data-category="all">Tất cả bài viết</button>
+          <button class="tab-btn" type="button" data-category="Xu hướng DX">Xu hướng DX</button>
+          <button class="tab-btn" type="button" data-category="Kiến thức kỹ thuật">Kiến thức kỹ thuật</button>
+          <button class="tab-btn" type="button" data-category="Thông báo hệ thống">Thông báo hệ thống</button>
+        </div>
+      </div>
+
+      <section id="newsGrid" class="grid-3" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <!-- News Reader Modal -->
+  <div id="newsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <span id="newsModalCategory" class="badge-category">Tin tức</span>
+          <h2 id="newsModalTitle">Tiêu đề bài viết</h2>
+          <p id="newsModalDate" class="drawer-sub" style="margin-top: 6px;"></p>
+        </div>
+        <button id="closeNewsModalBtn" class="icon-btn" type="button" aria-label="Đóng bài viết">✕</button>
+      </div>
+      <div id="newsModalBody" class="modal-body-single"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer hidden" aria-label="Giỏ báo giá">
+    <div class="drawer-header">
+      <div>
+        <h2>Giỏ báo giá</h2>
+        <p id="cartSubLabel" class="drawer-sub">0 cấu hình đã chọn</p>
+      </div>
+      <button id="closeCartBtn" class="icon-btn" type="button" aria-label="Đóng giỏ báo giá">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="summary-row"><span>Tổng số lượng</span><strong id="cartTotalQty" class="mono">0 cái</strong></div>
+      <div class="summary-row total-row"><span>Tổng tạm tính</span><strong id="cartTotalPrice" class="mono">0₫</strong></div>
+      <div class="drawer-actions">
+        <button id="exportQuoteBtn" class="btn btn-primary btn-block" type="button">Sao chép bảng báo giá</button>
+        <button id="clearCartBtn" class="btn btn-ghost btn-block" type="button">Xóa toàn bộ</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">AutoPart FA — Linh kiện Tự động hóa</h3>
+          <p class="footer-owner">Nguyễn Hồng Phúc</p>
+          <p class="footer-info">Số điện thoại: <a href="tel:0988523339">0988523339</a></p>
+          <p class="footer-info">Email: <a href="mailto:ngphuc1010.ict@gmail.com">ngphuc1010.ict@gmail.com</a></p>
+          <p class="footer-info">Địa chỉ: TP Hà Nội, Việt Nam</p>
+          <p class="footer-info">Dự án web tĩnh mô phỏng catalog &amp; tính báo giá linh kiện FA.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Điều hướng nhanh</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Trang chủ</a></li>
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="products.html">Sản phẩm (Linh kiện)</a></li>
+            <li><a href="news.html">Tin tức</a></li>
+            <li><a href="contact.html">Liên hệ &amp; Hỗ trợ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Bản đồ — TP Hà Nội, Việt Nam</h3>
+          <div class="footer-map-wrap">
+            <iframe
+              class="map-frame"
+              title="Bản đồ TP Hà Nội, Việt Nam"
+              src="https://maps.google.com/maps?q=Hanoi,Vietnam&t=&z=12&ie=UTF8&iwloc=&output=embed"
+              height="165"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Nguyễn Hồng Phúc — AutoPart FA</span>
+        <span>HTML / CSS / JavaScript / React</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/news.js"></script>
+</body>
+</html>

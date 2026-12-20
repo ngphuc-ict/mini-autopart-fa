@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sản phẩm (Linh kiện) | AutoPart FA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">A</span>
+        <div class="brand-text">
+          <span class="brand-name">AutoPart<span> FA</span></span>
+          <span class="brand-sub">Linh kiện &amp; Báo giá trực tuyến</span>
+        </div>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <a href="../index.html" class="nav-link">Trang chủ</a>
+        <a href="about.html" class="nav-link">Giới thiệu</a>
+        <a href="products.html" class="nav-link active">Sản phẩm</a>
+        <a href="news.html" class="nav-link">Tin tức</a>
+        <a href="contact.html" class="nav-link">Liên hệ &amp; Hỗ trợ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="openCartBtn" class="cart-btn" type="button" aria-label="Mở giỏ báo giá">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-btn-label">Giỏ báo giá</span>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Danh mục Sản phẩm (Linh kiện FA)</h1>
+        <p>Tra cứu theo nhóm linh kiện, vật liệu, từ khóa và bấm <strong>Cấu hình &amp; Giá</strong> để sinh mã SKU cùng báo giá theo thời gian thực.</p>
+      </div>
+    </section>
+
+    <div class="container main-content">
+      <!-- Component React 18: thống kê nhanh & lọc theo vật liệu -->
+      <div id="reactCatalogWidget"></div>
+
+      <section class="toolbar" aria-label="Bộ lọc sản phẩm">
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Danh mục linh kiện">
+          <button class="tab-btn active" type="button" data-category="all" role="tab" aria-selected="true">Tất cả</button>
+          <button class="tab-btn" type="button" data-category="shaft" role="tab" aria-selected="false">Trục dẫn hướng</button>
+          <button class="tab-btn" type="button" data-category="bearing" role="tab" aria-selected="false">Vòng bi</button>
+          <button class="tab-btn" type="button" data-category="fastener" role="tab" aria-selected="false">Bulông &amp; Ốc vít</button>
+          <button class="tab-btn" type="button" data-category="linear" role="tab" aria-selected="false">Ray trượt</button>
+        </div>
+
+        <div class="controls-row">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Tìm theo tên hoặc mã linh kiện (VD: SFT, SUS304, trục)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="select-group">
+            <label class="sr-only" for="materialFilter">Lọc vật liệu</label>
+            <select id="materialFilter">
+              <option value="all">Tất cả vật liệu</option>
+              <option value="SUS304">Inox SUS304</option>
+              <option value="S45C">Thép carbon S45C</option>
+              <option value="SUJ2">Thép vòng bi SUJ2</option>
+              <option value="AL6061">Nhôm AL6061</option>
+            </select>
+
+            <label class="sr-only" for="sortSelect">Sắp xếp</label>
+            <select id="sortSelect">
+              <option value="default">Sắp xếp: Mặc định</option>
+              <option value="price-asc">Giá: Thấp → Cao</option>
+              <option value="price-desc">Giá: Cao → Thấp</option>
+              <option value="leadtime-asc">Giao nhanh nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount">Hiển thị 24 / 24 linh kiện</span>
+          <button id="resetFiltersBtn" class="link-btn hidden" type="button">Đặt lại bộ lọc</button>
+        </div>
+      </section>
+
+      <section id="productGrid" class="product-grid" aria-live="polite"></section>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h3>Không tìm thấy linh kiện phù hợp</h3>
+        <p>Thử đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc danh mục / vật liệu.</p>
+        <button id="emptyResetBtn" class="btn btn-primary" type="button">Xem tất cả linh kiện</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Configurator Modal -->
+  <div id="configModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategory" class="badge-category">Trục dẫn hướng</span>
+          <h2 id="modalTitle">Cấu hình linh kiện</h2>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Đóng cửa sổ">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-preview">
+          <div id="modalSvgWrap" class="preview-svg"></div>
+          <div class="sku-box">
+            <span class="mini-label">Mã SKU tự động sinh</span>
+            <code id="generatedSku">SFT-SUS-D10-L200</code>
+          </div>
+          <p id="modalDesc" class="modal-desc"></p>
+        </div>
+
+        <form id="configForm" class="config-form">
+          <div class="field">
+            <label for="specMaterial">Vật liệu</label>
+            <select id="specMaterial"></select>
+          </div>
+
+          <div class="field">
+            <label for="specDiameter" id="specDiameterLabel">Kích thước / Đường kính (mm)</label>
+            <select id="specDiameter"></select>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="specLength">Chiều dài / Quy cách (<span id="specLengthUnit">mm</span>)</label>
+              <strong id="specLengthValue" class="mono">200 mm</strong>
+            </div>
+            <input id="specLength" type="range" min="50" max="500" step="10" value="200" />
+            <div class="range-hints">
+              <span id="specLengthMin">50 mm</span>
+              <span id="specLengthMax">500 mm</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="specQty">Số lượng</label>
+            <div class="qty-control">
+              <button id="qtyMinusBtn" type="button" aria-label="Giảm số lượng">−</button>
+              <input id="specQty" type="number" min="1" max="999" value="1" />
+              <button id="qtyPlusBtn" type="button" aria-label="Tăng số lượng">+</button>
+            </div>
+          </div>
+
+          <div class="price-summary">
+            <div class="summary-row"><span>Đơn giá cấu hình</span><strong id="unitPrice" class="mono">0₫</strong></div>
+            <div class="summary-row"><span>Chiết khấu số lượng</span><strong id="discountLabel" class="discount-text">0%</strong></div>
+            <div class="summary-row"><span>Thời gian giao hàng dự kiến</span><strong id="estLeadTime">2 ngày làm việc</strong></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row"><span>Thành tiền tạm tính</span><strong id="totalPrice" class="mono">0₫</strong></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Thêm vào giỏ báo giá</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer hidden" aria-label="Giỏ báo giá">
+    <div class="drawer-header">
+      <div>
+        <h2>Giỏ báo giá</h2>
+        <p id="cartSubLabel" class="drawer-sub">0 cấu hình đã chọn</p>
+      </div>
+      <button id="closeCartBtn" class="icon-btn" type="button" aria-label="Đóng giỏ báo giá">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="summary-row"><span>Tổng số lượng</span><strong id="cartTotalQty" class="mono">0 cái</strong></div>
+      <div class="summary-row total-row"><span>Tổng tạm tính</span><strong id="cartTotalPrice" class="mono">0₫</strong></div>
+      <div class="drawer-actions">
+        <button id="exportQuoteBtn" class="btn btn-primary btn-block" type="button">Sao chép bảng báo giá</button>
+        <button id="clearCartBtn" class="btn btn-ghost btn-block" type="button">Xóa toàn bộ</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">AutoPart FA — Linh kiện Tự động hóa</h3>
+          <p class="footer-owner">Nguyễn Hồng Phúc</p>
+          <p class="footer-info">Số điện thoại: <a href="tel:0988523339">0988523339</a></p>
+          <p class="footer-info">Email: <a href="mailto:ngphuc1010.ict@gmail.com">ngphuc1010.ict@gmail.com</a></p>
+          <p class="footer-info">Địa chỉ: TP Hà Nội, Việt Nam</p>
+          <p class="footer-info">Dự án web tĩnh mô phỏng catalog &amp; tính báo giá linh kiện FA.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Điều hướng nhanh</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Trang chủ</a></li>
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="products.html">Sản phẩm (Linh kiện)</a></li>
+            <li><a href="news.html">Tin tức</a></li>
+            <li><a href="contact.html">Liên hệ &amp; Hỗ trợ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Bản đồ — TP Hà Nội, Việt Nam</h3>
+          <div class="footer-map-wrap">
+            <iframe
+              class="map-frame"
+              title="Bản đồ TP Hà Nội, Việt Nam"
+              src="https://maps.google.com/maps?q=Hanoi,Vietnam&t=&z=12&ie=UTF8&iwloc=&output=embed"
+              height="165"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Nguyễn Hồng Phúc — AutoPart FA</span>
+        <span>HTML / CSS / JavaScript / React</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/react-stats.js"></script>
+</body>
+</html>
